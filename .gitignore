@@ -1,0 +1,49 @@
+# WordPress core (no se versiona, se reinstala)
+/wp-admin/
+/wp-includes/
+
+# Credenciales
+wp-config.php
+
+# Contenido generado/subido
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+
+# Traducciones del core (vienen con la descarga de WP)
+/wp-content/languages/
+
+# Plugins del repositorio oficial (no propios) — agregar aquí cada plugin externo instalado
+/wp-content/plugins/akismet/
+
+# Themes por defecto de WordPress
+/wp-content/themes/twenty*/
+
+# Archivos de raíz de WP core
+license.txt
+readme.html
+wp-activate.php
+wp-blog-header.php
+wp-comments-post.php
+wp-cron.php
+wp-links-opml.php
+wp-load.php
+wp-login.php
+wp-mail.php
+wp-settings.php
+wp-signup.php
+wp-trackback.php
+xmlrpc.php
+index.php
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*~
