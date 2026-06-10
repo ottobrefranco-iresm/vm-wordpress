@@ -1,0 +1,517 @@
+/*
+Theme Name: Pagani
+Theme URI: http://192.168.56.101/wordpress/
+Author: Franco Ottobre
+Description: Tema dedicado a la marca italiana de hyperautos Pagani y su fundador argentino Horacio Pagani.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+Text Domain: pagani
+*/
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:      #080808;
+  --dark:       #111111;
+  --card:       #1a1a1a;
+  --border:     #2a2a2a;
+  --gold:       #c9a96e;
+  --gold-light: #e2c98a;
+  --text:       #d8d8d8;
+  --muted:      #888888;
+  --white:      #f0f0f0;
+  --font-head:  'Cormorant Garamond', 'Georgia', serif;
+  --font-body:  'Raleway', 'Helvetica Neue', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-light); }
+
+/* ── Typography ───────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+/* ── Layout helpers ───────────────────────────────────────── */
+.container {
+  width: min(1160px, 92vw);
+  margin-inline: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section--dark   { background: var(--black); }
+.section--mid    { background: var(--dark); }
+
+/* ── Gold divider ─────────────────────────────────────────── */
+.divider {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px 0 32px;
+}
+
+/* ── Site header / nav ────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5vw;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .logo img {
+  height: 42px;
+  width: auto;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.site-nav a {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-left: 32px;
+  transition: color .2s;
+}
+.site-nav a:hover { color: var(--gold); }
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('http://192.168.56.101/wordpress/wp-content/uploads/2026/06/021916-pagani-huayra-bc-hero-2.png');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+
+.hero:hover .hero__bg { transform: scale(1); }
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8,8,8,0.95) 0%,
+    rgba(8,8,8,0.55) 40%,
+    rgba(8,8,8,0.15) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 5vw 80px;
+  max-width: 760px;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  margin-bottom: 18px;
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+}
+
+.hero__title {
+  font-family: var(--font-head);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.hero__title span { color: var(--gold); }
+
+.hero__sub {
+  font-size: 14px;
+  color: #aaa;
+  letter-spacing: 0.06em;
+  max-width: 460px;
+  line-height: 1.8;
+}
+
+/* ── Brand section ────────────────────────────────────────── */
+.brand-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.brand-grid__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.brand-grid__title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 0;
+}
+
+.brand-grid__text {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.brand-grid__text + .brand-grid__text {
+  margin-top: 16px;
+}
+
+.brand-stat-row {
+  display: flex;
+  gap: 48px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.brand-stat__num {
+  font-family: var(--font-head);
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.brand-stat__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ── Founder section ──────────────────────────────────────── */
+.founder {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 80px;
+  align-items: center;
+}
+
+.founder__quote {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  line-height: 1.4;
+  padding-left: 24px;
+  border-left: 2px solid var(--gold);
+  margin-bottom: 32px;
+}
+
+.founder__body {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.founder__body + .founder__body { margin-top: 16px; }
+
+.founder__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 14px 22px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.founder__badge-flag {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.founder__badge-info strong {
+  display: block;
+  font-size: 13px;
+  color: var(--white);
+  font-family: var(--font-head);
+  letter-spacing: 0.04em;
+}
+
+.founder__badge-info span {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.founder__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-item:first-child { padding-top: 0; }
+
+.timeline-item__year {
+  font-family: var(--font-head);
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 300;
+  padding-top: 2px;
+}
+
+.timeline-item__title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.timeline-item__desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── Models section ───────────────────────────────────────── */
+.section-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.section-header__eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.section-header__title {
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 300;
+}
+
+.section-header__divider {
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  margin: 24px auto 0;
+}
+
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.model-card {
+  position: relative;
+  background: var(--card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.model-card__visual {
+  height: 280px;
+  background: #0e0e0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px 16px 16px;
+}
+
+.model-card__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.model-number {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: var(--font-head);
+  font-size: 72px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.05);
+  line-height: 1;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.model-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 1;
+  transition: transform .6s ease;
+  position: relative;
+}
+
+.model-card:hover .model-card__photo {
+  transform: scale(1.05);
+}
+
+.model-card__body {
+  padding: 36px 32px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.model-card__year {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.model-card__name {
+  font-family: var(--font-head);
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.model-card__desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  flex: 1;
+}
+
+.model-card__specs {
+  display: flex;
+  gap: 28px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.model-spec__val {
+  font-family: var(--font-head);
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.model-spec__key {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.site-footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  padding: 60px 5vw 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.site-footer .logo img {
+  height: 36px;
+  filter: invert(1) opacity(0.5);
+  mix-blend-mode: screen;
+  margin-bottom: 8px;
+}
+
+.site-footer__tagline {
+  font-family: var(--font-head);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.site-footer__copy {
+  font-size: 12px;
+  color: #444;
+  letter-spacing: 0.06em;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .brand-grid,
+  .founder { grid-template-columns: 1fr; gap: 48px; }
+
+  .models-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 64px 0; }
+  .site-nav { display: none; }
+  .brand-stat-row { gap: 28px; }
+  .founder__timeline { gap: 0; }
+}
